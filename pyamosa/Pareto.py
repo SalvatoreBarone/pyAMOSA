@@ -38,7 +38,7 @@ class Pareto:
 
     @staticmethod
     def x_is_feasible_while_y_is_nor(x, y):
-        return all(i <= 0 for i in x["f"]) and any(i > 0 for i in y["g"])
+        return all(i <= 0 for i in x["g"]) and any(i > 0 for i in y["g"])
 
     @staticmethod
     def both_infeasible_but_x_is_better(x, y):
