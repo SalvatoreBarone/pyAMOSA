@@ -128,12 +128,12 @@ class Optimizer:
             k_s_dominating_y = len(s_dominating_y)
             if Pareto.dominates(current_point, new_point) and k_s_dominating_y >= 0:
                 delta_avg = (np.nansum([Optimizer.domination_amount(s, new_point, fitness_range) for s in s_dominating_y]) + Optimizer.domination_amount(current_point, new_point, fitness_range)) / (k_s_dominating_y + 1)
-                if Optimizer.accept(Optimizer.sigmoid(-delta_avg * self.current_temperature)):
+                if Optimizer.accept(Optimizer.sigmoid(-delta_avg / self.current_temperature)):
                     current_point = new_point
             elif not Pareto.dominates(current_point, new_point) and not Pareto.dominates(new_point, current_point):
                 if k_s_dominating_y >= 1:
                     delta_avg = np.nansum([Optimizer.domination_amount(s, new_point, fitness_range) for s in s_dominating_y]) / k_s_dominating_y
-                    if Optimizer.accept(Optimizer.sigmoid(-delta_avg * self.current_temperature)):
+                    if Optimizer.accept(Optimizer.sigmoid(-delta_avg / self.current_temperature)):
                         current_point = new_point
                 elif (k_s_dominating_y == 0 and k_s_dominated_by_y == 0) or k_s_dominated_by_y >= 1:
                     self.archive.add(new_point)
